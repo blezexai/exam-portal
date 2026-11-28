@@ -1,0 +1,75 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.toolbarCard {
+  margin-bottom: 18px;
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: 2fr repeat(4, 1fr);
+  gap: 12px;
+
+  @include respond-max($bp-lg) {
+    grid-template-columns: 1fr 1fr;
+  }
+  @include respond-max($bp-sm) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.bulkBar {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid $border-color;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.qTextCell {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  max-width: 400px;
+}
+
+.subText {
+  font-size: 0.75rem;
+  color: $text-muted;
+}
+
+.actionGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.modalForm {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.twoCol {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+
+  @include respond-max($bp-sm) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.threeCol {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+
+  @include respond-max($bp-sm) {
+    grid-template-columns: 1fr;
+  }
+}

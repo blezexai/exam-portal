@@ -1,0 +1,81 @@
+@use '../styles/variables' as *;
+
+.container {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 380px;
+  width: calc(100vw - 32px);
+}
+
+.toast {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: $radius-md;
+  background: $bg-surface;
+  border: 1px solid $border-color;
+  box-shadow: $shadow-lg;
+  color: $text-primary;
+  font-size: 0.875rem;
+}
+
+.success {
+  border-left: 4px solid $success;
+  .icon { color: $success; }
+}
+
+.error {
+  border-left: 4px solid $danger;
+  .icon { color: $danger; }
+}
+
+.warning {
+  border-left: 4px solid $warning;
+  .icon { color: $warning; }
+}
+
+.info {
+  border-left: 4px solid $brand-primary;
+  .icon { color: $brand-primary; }
+}
+
+.icon {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.body {
+  flex: 1;
+  min-width: 0;
+}
+
+.title {
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.description {
+  margin-top: 2px;
+  color: $text-secondary;
+  font-size: 0.8125rem;
+}
+
+.close {
+  background: transparent;
+  border: none;
+  color: $text-muted;
+  cursor: pointer;
+  padding: 2px;
+  border-radius: 4px;
+
+  &:hover {
+    color: $text-primary;
+    background: $bg-subtle;
+  }
+}

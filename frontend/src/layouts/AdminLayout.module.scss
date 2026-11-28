@@ -1,0 +1,246 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.layout {
+  min-height: 100vh;
+  display: flex;
+  background: $bg-page;
+}
+
+.overlay {
+  display: none;
+  @include respond-max($bp-lg) {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 45;
+    background: rgba(15, 23, 42, 0.45);
+  }
+}
+
+.sidebar {
+  width: 256px;
+  flex-shrink: 0;
+  background: $brand-dark;
+  color: #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  z-index: 50;
+
+  @include respond-max($bp-lg) {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    transform: translateX(-100%);
+    transition: transform 0.2s ease;
+  }
+}
+
+.sidebarOpen {
+  @include respond-max($bp-lg) {
+    transform: translateX(0);
+  }
+}
+
+.sidebarHeader {
+  padding: 18px 18px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brandIcon {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, $brand-primary, $brand-indigo);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brandName {
+  font-weight: 800;
+  font-size: 1rem;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.brandTag {
+  font-size: 0.75rem;
+  color: #94a3b8;
+}
+
+.mobileClose {
+  display: none;
+  background: transparent;
+  border: none;
+  color: #cbd5e1;
+  cursor: pointer;
+
+  @include respond-max($bp-lg) {
+    display: inline-flex;
+  }
+}
+
+.nav {
+  flex: 1;
+  padding: 14px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow-y: auto;
+}
+
+.navItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: $radius-md;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #cbd5e1;
+  transition: background 0.15s ease, color 0.15s ease;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+  }
+}
+
+.navItemActive {
+  background: $brand-primary;
+  color: #ffffff;
+  font-weight: 600;
+
+  &:hover {
+    background: $brand-primary-hover;
+  }
+}
+
+.sidebarFooter {
+  padding: 14px 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.adminInfo {
+  margin-bottom: 10px;
+}
+
+.adminName {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.adminEmail {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  word-break: break-all;
+}
+
+.logoutBtn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: $radius-md;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #e2e8f0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.15);
+  }
+}
+
+.contentWrap {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  background: $bg-surface;
+  border-bottom: 1px solid $border-color;
+  padding: 16px 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+
+  @include respond-max($bp-sm) {
+    padding: 14px 16px;
+  }
+}
+
+.topbarLeft {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.menuBtn {
+  display: none;
+  background: $bg-subtle;
+  border: 1px solid $border-color;
+  border-radius: $radius-md;
+  padding: 8px;
+  cursor: pointer;
+  color: $text-primary;
+
+  @include respond-max($bp-lg) {
+    display: inline-flex;
+  }
+}
+
+.pageTitle {
+  margin: 0;
+  font-size: 1.3125rem;
+  font-weight: 700;
+  color: $text-primary;
+}
+
+.pageSubtitle {
+  margin: 2px 0 0;
+  font-size: 0.875rem;
+  color: $text-secondary;
+}
+
+.topbarActions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.main {
+  flex: 1;
+  padding: 24px 26px;
+  max-width: 1400px;
+  width: 100%;
+
+  @include respond-max($bp-sm) {
+    padding: 16px;
+  }
+}

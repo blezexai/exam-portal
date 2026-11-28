@@ -1,0 +1,20 @@
+{
+  "name": "online-exam-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Full-Stack Online Examination & Assessment Platform",
+  "scripts": {
+    "dev": "concurrently -n API,WEB -c cyan,magenta \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "build": "npm --prefix backend run build && npm --prefix frontend run build",
+    "start": "concurrently -n API,WEB -c cyan,magenta \"npm --prefix backend start\" \"npm --prefix frontend start\"",
+    "test": "npm --prefix backend test",
+    "seed": "npm --prefix backend run seed",
+    "create-admin": "npm --prefix backend run create-admin",
+    "lint": "npm --prefix frontend run lint && npm --prefix backend run typecheck"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}

@@ -1,0 +1,223 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.wrap {
+  max-width: 880px;
+  margin: 0 auto;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.heroCard {
+  border-top: 4px solid $success;
+}
+
+.successHeader {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid $border-color;
+  flex-wrap: wrap;
+}
+
+.checkBadge {
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  background: $success-soft;
+  color: $success;
+  border: 1px solid $success-border;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: $text-primary;
+}
+
+.subtitle {
+  margin: 4px 0 0;
+  color: $text-secondary;
+  font-size: 1rem;
+}
+
+.scoreSection {
+  margin-top: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.scoreGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+
+  @include respond-max($bp-md) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  @include respond-max($bp-sm) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.scoreCard {
+  padding: 16px;
+  border-radius: $radius-lg;
+  background: $bg-page;
+  border: 1px solid $border-color;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.scoreLabel {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: $text-muted;
+}
+
+.scoreBig {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: $text-primary;
+}
+
+.gradeText {
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.gradeSub {
+  font-size: 0.75rem;
+  color: $text-secondary;
+}
+
+.passPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: $radius-md;
+  font-weight: 700;
+  font-size: 0.875rem;
+  width: fit-content;
+}
+
+.passed {
+  background: $success-soft;
+  color: $success;
+  border: 1px solid $success-border;
+}
+
+.notPassed {
+  background: $danger-soft;
+  color: $danger;
+  border: 1px solid $danger-border;
+}
+
+.breakdownGrid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+
+  @include respond-max($bp-md) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  @include respond-max($bp-sm) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.breakdownItem {
+  padding: 12px 14px;
+  border-radius: $radius-md;
+  border: 1px solid $border-color;
+  background: $bg-surface;
+
+  span {
+    display: block;
+    font-size: 0.75rem;
+    color: $text-muted;
+    font-weight: 600;
+  }
+
+  strong {
+    display: block;
+    margin-top: 2px;
+    font-size: 1.125rem;
+    color: $text-primary;
+  }
+}
+
+.green {
+  color: $success !important;
+}
+
+.red {
+  color: $danger !important;
+}
+
+.delayedBox {
+  margin-top: 20px;
+  display: flex;
+  gap: 14px;
+  padding: 18px;
+  border-radius: $radius-md;
+  background: $info-soft;
+  border: 1px solid $info-border;
+  color: $text-primary;
+
+  p {
+    margin: 4px 0 0;
+    color: $text-secondary;
+    font-size: 0.9rem;
+  }
+}
+
+.detailsGrid {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid $border-color;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+
+  @include respond-max($bp-sm) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.detailLabel {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: $text-muted;
+  text-transform: uppercase;
+}
+
+.detailVal {
+  font-size: 0.9375rem;
+  color: $text-primary;
+}
+
+.actions {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid $border-color;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}

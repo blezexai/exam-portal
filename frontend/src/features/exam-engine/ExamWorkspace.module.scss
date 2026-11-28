@@ -1,0 +1,405 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.examShell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: $bg-page;
+}
+
+.examHeader {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: $bg-surface;
+  border-bottom: 1px solid $border-color;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+
+  @include respond-max($bp-sm) {
+    padding: 10px 14px;
+  }
+}
+
+.examIdentity {
+  min-width: 0;
+}
+
+.examTitle {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: $text-primary;
+}
+
+.studentName {
+  font-size: 0.8125rem;
+  color: $text-secondary;
+}
+
+.headerControls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.timerGroup {
+  display: flex;
+  align-items: center;
+}
+
+.timerBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: $radius-md;
+  background: $brand-primary-soft;
+  color: $brand-primary;
+  border: 1px solid $brand-primary-border;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.timerWarning {
+  background: $warning-soft;
+  color: $warning;
+  border-color: $warning-border;
+}
+
+.timerCritical {
+  background: $danger-soft;
+  color: $danger;
+  border-color: $danger-border;
+}
+
+.timerDigits {
+  font-family: $font-mono;
+  font-size: 1rem;
+}
+
+.workspace {
+  flex: 1;
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 24px 20px;
+  display: grid;
+  grid-template-columns: 1fr 310px;
+  gap: 24px;
+  align-items: start;
+
+  @include respond-max($bp-lg) {
+    grid-template-columns: 1fr;
+    padding: 16px 14px;
+  }
+}
+
+.questionCard {
+  @include card-surface;
+  padding: 26px;
+
+  @include respond-max($bp-sm) {
+    padding: 18px;
+  }
+}
+
+.questionMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid $border-color;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.questionNumber {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: $brand-primary;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.questionBadges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.marksPill {
+  background: $bg-subtle;
+  color: $text-primary;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: $radius-pill;
+}
+
+.savingPill {
+  background: $warning-soft;
+  color: $warning;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: $radius-pill;
+}
+
+.savedPill {
+  background: $success-soft;
+  color: $success;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: $radius-pill;
+}
+
+.questionText {
+  margin: 0 0 20px;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: $text-primary;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+
+.imageWrap {
+  margin-bottom: 20px;
+}
+
+.questionImage {
+  max-width: 100%;
+  max-height: 320px;
+  border-radius: $radius-md;
+  border: 1px solid $border-color;
+}
+
+.optionsList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.optionBtn {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  width: 100%;
+  text-align: left;
+  padding: 14px 16px;
+  border-radius: $radius-md;
+  border: 1.5px solid $border-color;
+  background: $bg-surface;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+  @include focus-ring;
+
+  &:hover {
+    border-color: $brand-primary-border;
+    background: $bg-page;
+  }
+}
+
+.optionSelected {
+  border-color: $brand-primary;
+  background: $brand-primary-soft;
+
+  .optionKey {
+    background: $brand-primary;
+    color: #ffffff;
+    border-color: $brand-primary;
+  }
+}
+
+.optionKey {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1.5px solid $border-strong;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.875rem;
+  flex-shrink: 0;
+  color: $text-primary;
+}
+
+.optionText {
+  font-size: 0.96875rem;
+  color: $text-primary;
+  line-height: 1.45;
+  padding-top: 3px;
+}
+
+.questionActions {
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1px solid $border-color;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.secondaryActions,
+.navActions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.mobilePaletteToggle {
+  display: none;
+  @include respond-max($bp-lg) {
+    display: inline-flex;
+  }
+}
+
+.paletteWrap {
+  @include respond-max($bp-lg) {
+    display: none;
+  }
+}
+
+.paletteWrapOpen {
+  @include respond-max($bp-lg) {
+    display: block;
+  }
+}
+
+.palettePanel {
+  @include card-surface;
+  padding: 18px;
+}
+
+.paletteHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.paletteTitle {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.paletteProgress {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: $text-secondary;
+}
+
+.paletteGrid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
+.paletteTile {
+  height: 38px;
+  border-radius: $radius-sm;
+  font-weight: 700;
+  font-size: 0.875rem;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  @include focus-ring;
+}
+
+.tileCurrent {
+  box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px $brand-primary;
+}
+
+.tile_not_visited {
+  background: $bg-subtle;
+  color: $text-secondary;
+  border-color: $border-color;
+}
+
+.tile_visited_unanswered {
+  background: $warning-soft;
+  color: $warning;
+  border-color: $warning-border;
+}
+
+.tile_answered {
+  background: $success;
+  color: #ffffff;
+  border-color: $success;
+}
+
+.tile_marked_for_review {
+  background: $purple;
+  color: #ffffff;
+  border-color: $purple;
+}
+
+.tile_answered_and_marked {
+  background: $brand-indigo;
+  color: #ffffff;
+  border-color: $success;
+  box-shadow: inset 0 -3px 0 #34d399;
+}
+
+.paletteLegend {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid $border-color;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8125rem;
+  color: $text-secondary;
+}
+
+.legendDot {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  flex-shrink: 0;
+  border: 1px solid transparent;
+}
+
+.summaryGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin: 14px 0;
+}
+
+.summaryStat {
+  padding: 12px;
+  border-radius: $radius-md;
+  background: $bg-page;
+  border: 1px solid $border-color;
+  strong {
+    display: block;
+    font-size: 1.25rem;
+    color: $text-primary;
+  }
+  span {
+    font-size: 0.8125rem;
+    color: $text-secondary;
+  }
+}

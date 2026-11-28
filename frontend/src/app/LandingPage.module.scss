@@ -1,0 +1,227 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.hero {
+  text-align: center;
+  max-width: 720px;
+  margin: 8px auto 36px;
+}
+
+.heroBadge {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: $radius-pill;
+  background: $brand-primary-soft;
+  color: $brand-primary;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+  border: 1px solid $brand-primary-border;
+}
+
+.heroTitle {
+  margin: 0;
+  font-size: 2.25rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  color: $text-primary;
+
+  @include respond-max($bp-sm) {
+    font-size: 1.75rem;
+  }
+}
+
+.heroSubtitle {
+  margin: 14px 0 0;
+  font-size: 1.0625rem;
+  color: $text-secondary;
+  line-height: 1.6;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.featuredCard {
+  border-top: 4px solid $brand-primary;
+}
+
+.featuredTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.metaRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.featuredTitle {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: $text-primary;
+}
+
+.featuredDesc {
+  margin: 8px 0 0;
+  max-width: 680px;
+  color: $text-secondary;
+  font-size: 0.96875rem;
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-top: 24px;
+
+  @include respond-max($bp-md) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  @include respond-max($bp-sm) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.statBox {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border-radius: $radius-md;
+  background: $bg-page;
+  border: 1px solid $border-color;
+}
+
+.statIcon {
+  color: $brand-primary;
+  flex-shrink: 0;
+}
+
+.statLabel {
+  display: block;
+  font-size: 0.75rem;
+  color: $text-muted;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.statVal {
+  font-size: 1.0625rem;
+  color: $text-primary;
+}
+
+.previewColumns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-top: 24px;
+  padding-top: 22px;
+  border-top: 1px solid $border-color;
+
+  @include respond-max($bp-md) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.previewBox {
+  h3 {
+    margin: 0 0 8px;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: $text-primary;
+  }
+}
+
+.instructionsPreview {
+  margin: 0;
+  font-size: 0.9rem;
+  color: $text-secondary;
+  white-space: pre-line;
+  line-height: 1.6;
+}
+
+.rulesList {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.9rem;
+  color: $text-secondary;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.moreSection {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sectionHeading {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.examGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+
+  @include respond-max($bp-lg) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  @include respond-max($bp-sm) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.examCard {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.durationTag {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: $text-secondary;
+}
+
+.cardTitle {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+.cardDesc {
+  margin: 0;
+  font-size: 0.875rem;
+  color: $text-secondary;
+  flex: 1;
+}
+
+.cardMeta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: $text-muted;
+  padding-top: 10px;
+  border-top: 1px solid $border-color;
+}

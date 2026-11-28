@@ -1,0 +1,99 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.filterCard {
+  margin-bottom: 20px;
+}
+
+.filterRow {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr auto;
+  gap: 14px;
+
+  @include respond-max($bp-md) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.kpiGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+
+  @include respond-max($bp-lg) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  @include respond-max($bp-sm) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.kpiCard {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.kpiHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: $text-secondary;
+}
+
+.kpiVal {
+  font-size: 1.625rem;
+  font-weight: 800;
+  color: $text-primary;
+}
+
+.chartsTwoCol {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+
+  @include respond-max($bp-lg) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.chartsThreeCol {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+
+  @include respond-max($bp-xl) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.listStack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.listItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: $radius-md;
+  background: $bg-page;
+  border: 1px solid $border-color;
+  font-size: 0.875rem;
+}
+
+.muted {
+  color: $text-muted;
+  font-size: 0.8125rem;
+}

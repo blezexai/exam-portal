@@ -1,0 +1,125 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid $border-color;
+}
+
+.headerInner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 20px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 1.125rem;
+  color: $text-primary;
+}
+
+.brandIcon {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, $brand-primary, $brand-indigo);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+
+  @include respond-max($bp-md) {
+    display: none;
+  }
+}
+
+.navLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: $text-secondary;
+  padding: 6px 10px;
+  border-radius: $radius-sm;
+  transition: color 0.15s ease, background 0.15s ease;
+
+  &:hover {
+    color: $text-primary;
+    background: $bg-subtle;
+  }
+}
+
+.authActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.userLabel {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: $text-primary;
+
+  @include respond-max($bp-sm) {
+    display: none;
+  }
+}
+
+.adminEntry {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: $text-secondary;
+  &:hover {
+    color: $brand-primary;
+  }
+}
+
+.main {
+  flex: 1;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 32px 20px;
+}
+
+.footer {
+  border-top: 1px solid $border-color;
+  background: $bg-surface;
+  padding: 18px 20px;
+}
+
+.footerInner {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.8125rem;
+  color: $text-muted;
+  flex-wrap: wrap;
+}

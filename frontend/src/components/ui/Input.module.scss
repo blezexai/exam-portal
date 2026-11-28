@@ -1,0 +1,70 @@
+@use '../../styles/variables' as *;
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: $text-primary;
+}
+
+.req {
+  color: $danger;
+  margin-left: 4px;
+}
+
+.control {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: $radius-md;
+  border: 1px solid $border-strong;
+  background: $bg-surface;
+  color: $text-primary;
+  font-size: 0.9375rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+  &::placeholder {
+    color: $text-muted;
+  }
+
+  &:focus {
+    outline: none;
+    border-color: $brand-primary;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+  }
+
+  &:disabled {
+    background: $bg-subtle;
+    color: $text-muted;
+    cursor: not-allowed;
+  }
+}
+
+.textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.hasError {
+  border-color: $danger;
+  &:focus {
+    border-color: $danger;
+    box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.15);
+  }
+}
+
+.errorText {
+  font-size: 0.8125rem;
+  color: $danger;
+  font-weight: 500;
+}
+
+.helper {
+  font-size: 0.8125rem;
+  color: $text-muted;
+}

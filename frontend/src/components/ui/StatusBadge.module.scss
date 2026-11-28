@@ -1,0 +1,45 @@
+@use '../../styles/variables' as *;
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: $radius-pill;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: capitalize;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.neutral {
+  background: $bg-subtle;
+  color: $text-secondary;
+  border-color: $border-color;
+}
+.success {
+  background: $success-soft;
+  color: $success;
+  border-color: $success-border;
+}
+.warning {
+  background: $warning-soft;
+  color: $warning;
+  border-color: $warning-border;
+}
+.danger {
+  background: $danger-soft;
+  color: $danger;
+  border-color: $danger-border;
+}
+.info {
+  background: $info-soft;
+  color: $info;
+  border-color: $info-border;
+}
+.purple {
+  background: $purple-soft;
+  color: $purple;
+  border-color: $purple-border;
+}
