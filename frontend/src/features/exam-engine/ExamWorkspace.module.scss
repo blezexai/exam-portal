@@ -190,7 +190,7 @@
 
 .optionBtn {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 14px;
   width: 100%;
   text-align: left;
@@ -237,7 +237,6 @@
   font-size: 0.96875rem;
   color: $text-primary;
   line-height: 1.45;
-  padding-top: 3px;
 }
 
 .questionActions {

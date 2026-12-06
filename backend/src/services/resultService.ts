@@ -59,8 +59,8 @@ export async function getResultForViewer(
     getSystemSettings(),
   ]);
 
-  const delayed = exam?.settings?.resultVisibility === 'delayed' && options.user?.role !== 'admin';
-  const showScoreAndGrade = exam?.settings?.showScoreAndGrade !== false;
+  const delayed = options.user?.role !== 'admin';
+  const showScoreAndGrade = options.user?.role === 'admin' && exam?.settings?.showScoreAndGrade !== false;
 
   // NEVER expose questionBreakdown / answer keys to student result page
   return {
@@ -96,15 +96,97 @@ export async function getResultForViewer(
   };
 }
 
-export async function lookupResultByCodeAndEmail(resultCode: string, email: string) {
-  const result = await Result.findOne({ resultCode: resultCode.trim().toUpperCase() }).lean();
-  if (!result) {
-    throw new AppError('No result found matching the provided Result ID and email.', 404, 'RESULT_NOT_FOUND');
+async function findStudentsByIdentifier(identifier: string) {
+  const trimmed = identifier.trim();
+  if (!trimmed) return [];
+
+  if (trimmed.includes('@')) {
+    return User.find({ email: trimmed.toLowerCase(), role: 'student' })
+      .select('_id name email phone')
+      .lean();
   }
 
-  const student = await User.findById(result.studentId).select('email name').lean();
-  if (!student || student.email.toLowerCase() !== email.trim().toLowerCase()) {
-    throw new AppError('No result found matching the provided Result ID and email.', 404, 'RESULT_NOT_FOUND');
+  const digits = trimmed.replace(/\D/g, '');
+  if (digits.length < 7) {
+    throw new AppError('Please enter a valid email address or mobile number (at least 7 digits).', 400, 'INVALID_IDENTIFIER');
+  }
+
+  const candidates = await User.find({ role: 'student' })
+    .select('_id name email phone')
+    .lean();
+
+  return candidates.filter((u) => {
+    if (u.phone.trim() === trimmed) return true;
+    const storedDigits = (u.phone || '').replace(/\D/g, '');
+    return storedDigits.length >= 7 && storedDigits === digits;
+  });
+}
+
+export async function lookupAttemptedExamsByIdentifier(identifier: string) {
+  const students = await findStudentsByIdentifier(identifier);
+  if (students.length === 0) {
+    throw new AppError('No examination results found for this email or mobile number.', 404, 'RESULT_NOT_FOUND');
+  }
+
+  const studentIds = students.map((s) => s._id);
+  const results = await Result.find({ studentId: { $in: studentIds } })
+    .sort({ submittedAt: -1 })
+    .populate('examId', 'title category')
+    .populate('attemptId', 'attemptNumber')
+    .select('resultCode examId attemptId submittedAt')
+    .lean();
+
+  if (results.length === 0) {
+    throw new AppError('No completed examination results found for this email or mobile number.', 404, 'RESULT_NOT_FOUND');
+  }
+
+  return {
+    studentName: students[0].name,
+    exams: results.map((r) => {
+      const exam = r.examId as unknown as { _id: mongoose.Types.ObjectId; title?: string; category?: string } | null;
+      const attempt = r.attemptId as unknown as { attemptNumber?: number } | null;
+      return {
+        resultId: String(r._id),
+        resultCode: r.resultCode,
+        examId: exam ? String(exam._id) : '',
+        examTitle: exam?.title || 'Examination',
+        examCategory: exam?.category || '',
+        attemptNumber: attempt?.attemptNumber || 1,
+        submittedAt: r.submittedAt,
+      };
+    }),
+  };
+}
+
+export async function lookupResultByIdentifier(input: {
+  identifier?: string;
+  resultId?: string;
+  resultCode?: string;
+  email?: string;
+}) {
+  const identity = (input.identifier || input.email || '').trim();
+  if (!identity) {
+    throw new AppError('Email address or mobile number is required.', 400, 'BAD_REQUEST');
+  }
+
+  const students = await findStudentsByIdentifier(identity);
+  if (students.length === 0) {
+    throw new AppError('No result found matching your details.', 404, 'RESULT_NOT_FOUND');
+  }
+
+  const studentIdSet = new Set(students.map((s) => String(s._id)));
+
+  let result = null;
+  if (input.resultId && mongoose.isValidObjectId(input.resultId)) {
+    result = await Result.findById(input.resultId).select('_id studentId').lean();
+  } else if (input.resultCode) {
+    result = await Result.findOne({ resultCode: input.resultCode.trim().toUpperCase() })
+      .select('_id studentId')
+      .lean();
+  }
+
+  if (!result || !studentIdSet.has(String(result.studentId))) {
+    throw new AppError('No matching examination result found for your details.', 404, 'RESULT_NOT_FOUND');
   }
 
   return getResultForViewer(String(result._id), {
@@ -133,7 +215,8 @@ export async function listStudentOwnResults(studentId: string, query: Record<str
       category: string;
       settings?: { resultVisibility?: string; showScoreAndGrade?: boolean };
     };
-    const delayed = exam?.settings?.resultVisibility === 'delayed';
+    const delayed =
+      exam?.settings?.resultVisibility === 'delayed' || exam?.settings?.showScoreAndGrade === false;
     return {
       id: String(r._id),
       resultCode: r.resultCode,

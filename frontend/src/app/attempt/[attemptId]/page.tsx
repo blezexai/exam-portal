@@ -2,7 +2,7 @@
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
-import { LayoutGrid, Send } from 'lucide-react';
+import { LayoutGrid, Maximize2, Send } from 'lucide-react';
 import { AttemptQuestion, AttemptWorkspace, OptionKey } from '@/types';
 import { apiRequest, ApiError } from '@/services/apiClient';
 import { useToast } from '@/hooks/useToast';
@@ -26,14 +26,55 @@ export default function ExamAttemptPage() {
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [mobilePaletteOpen, setMobilePaletteOpen] = useState(false);
+  const [fullscreenSupported, setFullscreenSupported] = useState(false);
+  const [isFullscreen, setIsFullscreen] = useState(true);
 
   const lastVisitedAtRef = useRef<number>(Date.now());
   const attemptTokenRef = useRef<string | undefined>(undefined);
 
+  const enterFullscreen = useCallback(async () => {
+    if (typeof document === 'undefined' || !document.fullscreenEnabled) return;
+    if (!document.fullscreenElement) {
+      await document.documentElement.requestFullscreen().catch(() => undefined);
+    }
+    setIsFullscreen(Boolean(document.fullscreenElement));
+  }, []);
+
+  const exitFullscreen = useCallback(async () => {
+    if (typeof document !== 'undefined' && document.fullscreenElement) {
+      await document.exitFullscreen().catch(() => undefined);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    const supported = Boolean(document.fullscreenEnabled);
+    setFullscreenSupported(supported);
+    if (supported) {
+      setIsFullscreen(Boolean(document.fullscreenElement));
+      if (!document.fullscreenElement) {
+        document.documentElement
+          .requestFullscreen()
+          .then(() => setIsFullscreen(true))
+          .catch(() => setIsFullscreen(Boolean(document.fullscreenElement)));
+      }
+    }
+
+    const onFullscreenChange = () => {
+      setIsFullscreen(Boolean(document.fullscreenElement));
+    };
+    document.addEventListener('fullscreenchange', onFullscreenChange);
+    return () => document.removeEventListener('fullscreenchange', onFullscreenChange);
+  }, []);
+
   const redirectToResult = useCallback(
-    (resultId: string, resultAccessToken?: string) => {
+    async (resultId: string, resultAccessToken?: string) => {
+      setSubmitted(true);
+      setConfirmOpen(false);
+      await exitFullscreen();
       if (resultAccessToken) {
         window.sessionStorage.setItem(`result_token_${resultId}`, resultAccessToken);
         router.replace(`/results/${resultId}?token=${encodeURIComponent(resultAccessToken)}`);
@@ -41,7 +82,7 @@ export default function ExamAttemptPage() {
         router.replace(`/results/${resultId}`);
       }
     },
-    [router]
+    [exitFullscreen, router]
   );
 
   const loadWorkspace = useCallback(async () => {
@@ -242,7 +283,7 @@ export default function ExamAttemptPage() {
   // Keyboard navigation support (Alt+Left/Right or 1-4 option keys)
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (confirmOpen || !currentQuestion) return;
+      if (confirmOpen || !currentQuestion || (fullscreenSupported && !isFullscreen)) return;
       if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
 
       if (e.key === 'ArrowRight' && currentIndex < questions.length - 1) {
@@ -390,6 +431,51 @@ export default function ExamAttemptPage() {
           your responses afterward.
         </p>
       </Modal>
+
+      {fullscreenSupported &&
+        !isFullscreen &&
+        !submitted &&
+        !submitting &&
+        workspace.status === 'in_progress' && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="fullscreen-required-title"
+          style={{
+            position: 'fixed',
+            inset: 0,
+            zIndex: 1100,
+            background: 'rgba(15, 23, 42, 0.86)',
+            backdropFilter: 'blur(6px)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: 20,
+          }}
+        >
+          <div
+            style={{
+              background: '#ffffff',
+              borderRadius: 16,
+              padding: 28,
+              maxWidth: 460,
+              width: '100%',
+              textAlign: 'center',
+              boxShadow: '0 20px 40px rgba(15, 23, 42, 0.25)',
+            }}
+          >
+            <h2 id="fullscreen-required-title" style={{ margin: '0 0 8px', fontSize: '1.25rem' }}>
+              Full-Screen Mode Required
+            </h2>
+            <p style={{ margin: '0 0 20px', color: '#475569', fontSize: '0.9375rem' }}>
+              This examination must remain in full-screen mode until you submit your answers.
+            </p>
+            <Button size="lg" fullWidth onClick={enterFullscreen} leftIcon={<Maximize2 size={18} />}>
+              Enter Full-Screen Mode
+            </Button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

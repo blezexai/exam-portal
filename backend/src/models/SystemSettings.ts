@@ -107,8 +107,8 @@ const SystemSettingsSchema = new Schema<ISystemSettings>(
       allowReview: { type: Boolean, default: true },
       allowBackNavigation: { type: Boolean, default: true },
       autoSubmitOnExpiry: { type: Boolean, default: true },
-      resultVisibility: { type: String, enum: ['immediate', 'delayed'], default: 'immediate' },
-      showScoreAndGrade: { type: Boolean, default: true },
+      resultVisibility: { type: String, enum: ['immediate', 'delayed'], default: 'delayed' },
+      showScoreAndGrade: { type: Boolean, default: false },
       allowAnswerReview: { type: Boolean, default: false },
     },
     security: {

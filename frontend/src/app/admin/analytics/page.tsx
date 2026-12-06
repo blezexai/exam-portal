@@ -176,7 +176,7 @@ export default function AdminAnalyticsPage() {
         {detail && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
             <p style={{ margin: 0, fontWeight: 600 }}>{detail.question.questionText}</p>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 10 }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(120px, 1fr))', gap: 10 }}>
               <div><small>Delivered</small><div><strong>{detail.metrics.delivered}</strong></div></div>
               <div><small>Correct</small><div><strong>{detail.metrics.correct}</strong></div></div>
               <div><small>Accuracy</small><div><strong>{detail.metrics.accuracyPercentage}%</strong></div></div>

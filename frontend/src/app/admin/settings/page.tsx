@@ -126,7 +126,7 @@ export default function AdminSettingsPage() {
                   key={idx}
                   style={{
                     display: 'grid',
-                    gridTemplateColumns: '1.5fr 1fr 1fr 2fr 90px 100px auto',
+                    gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))',
                     gap: 10,
                     alignItems: 'end',
                     padding: 12,

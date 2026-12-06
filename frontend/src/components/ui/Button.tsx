@@ -9,6 +9,7 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
   loading?: boolean;
   fullWidth?: boolean;
   leftIcon?: React.ReactNode;
+  rightIcon?: React.ReactNode;
 }
 
 export function Button({
@@ -18,6 +19,7 @@ export function Button({
   loading = false,
   fullWidth = false,
   leftIcon,
+  rightIcon,
   disabled,
   className = '',
   type = 'button',
@@ -34,7 +36,8 @@ export function Button({
     >
       {loading && <span className={styles.spinner} aria-hidden="true" />}
       {!loading && leftIcon && <span className={styles.icon}>{leftIcon}</span>}
-      <span>{children}</span>
+      <span className={styles.content}>{children}</span>
+      {!loading && rightIcon && <span className={styles.icon}>{rightIcon}</span>}
     </button>
   );
 }

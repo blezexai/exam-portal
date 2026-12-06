@@ -32,12 +32,26 @@ export const getResult = asyncHandler(async (req: Request, res: Response) => {
   res.json({ success: true, data });
 });
 
-export const lookupResult = asyncHandler(async (req: Request, res: Response) => {
-  const { resultCode, email } = req.body;
-  if (!resultCode || !email) {
-    throw new AppError('Result ID and email address are required.', 400, 'BAD_REQUEST');
+export const lookupResultExams = asyncHandler(async (req: Request, res: Response) => {
+  const identifier = String(req.body?.identifier || '').trim();
+  if (!identifier) {
+    throw new AppError('Email address or mobile number is required.', 400, 'BAD_REQUEST');
   }
-  const data = await resultService.lookupResultByCodeAndEmail(String(resultCode), String(email));
+  const data = await resultService.lookupAttemptedExamsByIdentifier(identifier);
+  res.json({ success: true, data });
+});
+
+export const lookupResult = asyncHandler(async (req: Request, res: Response) => {
+  const { resultId, resultCode, identifier, email } = req.body || {};
+  if ((!resultId && !resultCode) || (!identifier && !email)) {
+    throw new AppError('Please provide your email/mobile number and select an examination.', 400, 'BAD_REQUEST');
+  }
+  const data = await resultService.lookupResultByIdentifier({
+    resultId: resultId ? String(resultId) : undefined,
+    resultCode: resultCode ? String(resultCode) : undefined,
+    identifier: identifier ? String(identifier) : undefined,
+    email: email ? String(email) : undefined,
+  });
   res.json({ success: true, data });
 });
 

@@ -86,10 +86,29 @@ router.post(
   studentExamCtrl.submitAttempt
 );
 
-// Results Routes (Student & Public Lookup)
-router.post('/results/lookup', examActionRateLimiter, adminCtrl.lookupResult);
+// Results Routes (Confirmation only for candidates; lookups disabled when admin-only)
+router.post('/results/lookup/exams', (_req, res) => {
+  res.status(403).json({
+    success: false,
+    code: 'FORBIDDEN',
+    message: 'Examination results are restricted to administrators.',
+  });
+});
+router.post('/results/lookup', (_req, res) => {
+  res.status(403).json({
+    success: false,
+    code: 'FORBIDDEN',
+    message: 'Examination results are restricted to administrators.',
+  });
+});
 router.get('/results/:resultId', optionalAuth, adminCtrl.getResult);
-router.get('/student/results', requireAuth, requireRole('student'), adminCtrl.getStudentResults);
+router.get('/student/results', requireAuth, requireRole('student'), (_req, res) => {
+  res.status(403).json({
+    success: false,
+    code: 'FORBIDDEN',
+    message: 'Examination results are restricted to administrators.',
+  });
+});
 
 // Admin Protected Routes
 const adminRouter = Router();

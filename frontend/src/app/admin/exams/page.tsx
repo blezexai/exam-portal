@@ -107,8 +107,8 @@ const defaultExamForm = {
   allowReview: true,
   allowBackNavigation: true,
   autoSubmitOnExpiry: true,
-  resultVisibility: 'immediate' as 'immediate' | 'delayed',
-  showScoreAndGrade: true,
+  resultVisibility: 'delayed' as 'immediate' | 'delayed',
+  showScoreAndGrade: false,
   selectionMode: 'random' as 'manual' | 'random',
   manualQuestionIds: [] as string[],
   randomCategories: '',
@@ -451,7 +451,7 @@ export default function AdminExamsPage() {
         size="xl"
       >
         <form onSubmit={handleSave} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-          <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: 12 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 12 }}>
             <Input
               label="Exam Title"
               required
@@ -483,7 +483,7 @@ export default function AdminExamsPage() {
             onChange={(e) => setForm({ ...form, eligibility: e.target.value })}
           />
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 1fr)', gap: 12 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: 12 }}>
             <Input
               label="Duration (min)"
               type="number"
@@ -523,7 +523,7 @@ export default function AdminExamsPage() {
             />
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 12 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12 }}>
             <Input
               label="Start Date/Time (Optional)"
               type="datetime-local"
@@ -543,22 +543,22 @@ export default function AdminExamsPage() {
                 setForm({ ...form, resultVisibility: e.target.value as 'immediate' | 'delayed' })
               }
               options={[
+                { value: 'delayed', label: 'Admin Only (Hidden from Students)' },
                 { value: 'immediate', label: 'Immediate After Submission' },
-                { value: 'delayed', label: 'Delayed Release' },
               ]}
             />
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 10, padding: 12, background: '#f8fafc', borderRadius: 10 }}>
-            <label><input type="checkbox" checked={form.negativeMarkingEnabled} onChange={(e) => setForm({ ...form, negativeMarkingEnabled: e.target.checked })} /> Enable Negative Marking</label>
-            <label><input type="checkbox" checked={form.shuffleQuestions} onChange={(e) => setForm({ ...form, shuffleQuestions: e.target.checked })} /> Shuffle Questions</label>
-            <label><input type="checkbox" checked={form.shuffleOptions} onChange={(e) => setForm({ ...form, shuffleOptions: e.target.checked })} /> Shuffle Options</label>
-            <label><input type="checkbox" checked={form.allowReview} onChange={(e) => setForm({ ...form, allowReview: e.target.checked })} /> Allow Mark for Review</label>
-            <label><input type="checkbox" checked={form.allowBackNavigation} onChange={(e) => setForm({ ...form, allowBackNavigation: e.target.checked })} /> Allow Back Navigation</label>
-            <label><input type="checkbox" checked={form.autoSubmitOnExpiry} onChange={(e) => setForm({ ...form, autoSubmitOnExpiry: e.target.checked })} /> Auto-Submit on Expiry</label>
-            <label><input type="checkbox" checked={form.requireStudentId} onChange={(e) => setForm({ ...form, requireStudentId: e.target.checked })} /> Require Student ID</label>
-            <label><input type="checkbox" checked={form.requireInstitution} onChange={(e) => setForm({ ...form, requireInstitution: e.target.checked })} /> Require Institution</label>
-            <label><input type="checkbox" checked={form.requireLogin} onChange={(e) => setForm({ ...form, requireLogin: e.target.checked })} /> Require Student Login</label>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: 10, padding: 14, background: '#f8fafc', borderRadius: 10, border: '1px solid #e2e8f0' }}>
+            <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.875rem', cursor: 'pointer' }}><input type="checkbox" checked={form.negativeMarkingEnabled} onChange={(e) => setForm({ ...form, negativeMarkingEnabled: e.target.checked })} /> Enable Negative Marking</label>
+            <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.875rem', cursor: 'pointer' }}><input type="checkbox" checked={form.shuffleQuestions} onChange={(e) => setForm({ ...form, shuffleQuestions: e.target.checked })} /> Shuffle Questions</label>
+            <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.875rem', cursor: 'pointer' }}><input type="checkbox" checked={form.shuffleOptions} onChange={(e) => setForm({ ...form, shuffleOptions: e.target.checked })} /> Shuffle Options</label>
+            <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.875rem', cursor: 'pointer' }}><input type="checkbox" checked={form.allowReview} onChange={(e) => setForm({ ...form, allowReview: e.target.checked })} /> Allow Mark for Review</label>
+            <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.875rem', cursor: 'pointer' }}><input type="checkbox" checked={form.allowBackNavigation} onChange={(e) => setForm({ ...form, allowBackNavigation: e.target.checked })} /> Allow Back Navigation</label>
+            <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.875rem', cursor: 'pointer' }}><input type="checkbox" checked={form.autoSubmitOnExpiry} onChange={(e) => setForm({ ...form, autoSubmitOnExpiry: e.target.checked })} /> Auto-Submit on Expiry</label>
+            <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.875rem', cursor: 'pointer' }}><input type="checkbox" checked={form.requireStudentId} onChange={(e) => setForm({ ...form, requireStudentId: e.target.checked })} /> Require Student ID</label>
+            <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.875rem', cursor: 'pointer' }}><input type="checkbox" checked={form.requireInstitution} onChange={(e) => setForm({ ...form, requireInstitution: e.target.checked })} /> Require Institution</label>
+            <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.875rem', cursor: 'pointer' }}><input type="checkbox" checked={form.requireLogin} onChange={(e) => setForm({ ...form, requireLogin: e.target.checked })} /> Require Student Login</label>
           </div>
 
           {form.negativeMarkingEnabled && (
@@ -583,7 +583,7 @@ export default function AdminExamsPage() {
             />
 
             {form.selectionMode === 'random' ? (
-              <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr 1fr 1fr', gap: 12, marginTop: 12 }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: 12, marginTop: 12 }}>
                 <Input
                   label="Categories (comma-separated, blank = all)"
                   value={form.randomCategories}

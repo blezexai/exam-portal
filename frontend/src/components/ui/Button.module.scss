@@ -13,7 +13,13 @@
   transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;
   white-space: nowrap;
   text-decoration: none;
+  line-height: 1;
   @include focus-ring;
+
+  svg {
+    display: block;
+    flex-shrink: 0;
+  }
 
   &:disabled {
     opacity: 0.55;
@@ -94,9 +100,13 @@
   }
 }
 
-.icon {
+.icon,
+.content {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  gap: 8px;
+  line-height: 1;
 }
 
 .spinner {

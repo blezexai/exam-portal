@@ -38,15 +38,6 @@ export default function PublicLandingPage() {
 
   return (
     <StudentLayout>
-      <section className={styles.hero}>
-        <div className={styles.heroBadge}>Online Examination & Assessment Portal</div>
-        <h1 className={styles.heroTitle}>Demonstrate Your Knowledge with Confidence</h1>
-        <p className={styles.heroSubtitle}>
-          Secure, server-timed online assessments with instant evaluation, transparent scoring, and
-          accessible distraction-free testing.
-        </p>
-      </section>
-
       {loading ? (
         <LoadingState message="Loading available examinations..." />
       ) : error ? (
@@ -71,12 +62,12 @@ export default function PublicLandingPage() {
                     <StatusBadge label={featured.category} tone="info" />
                     <StatusBadge label="Open Now" tone="success" />
                   </div>
-                  <h2 className={styles.featuredTitle}>{featured.title}</h2>
+                  <h1 className={styles.featuredTitle}>{featured.title}</h1>
                   <p className={styles.featuredDesc}>{featured.description}</p>
                 </div>
                 <Link href={`/exams/${featured._id}`}>
-                  <Button size="lg">
-                    Start Exam <ArrowRight size={18} />
+                  <Button size="lg" rightIcon={<ArrowRight size={18} />}>
+                    Start Exam
                   </Button>
                 </Link>
               </div>
@@ -129,9 +120,9 @@ export default function PublicLandingPage() {
                         : 'No negative marking'}
                     </li>
                     {featured.endDate && (
-                      <li>
-                        <Calendar size={14} style={{ verticalAlign: 'middle', marginRight: 4 }} />
-                        Available until: {formatDateTime(featured.endDate)}
+                      <li style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                        <Calendar size={15} />
+                        <span>Available until: {formatDateTime(featured.endDate)}</span>
                       </li>
                     )}
                   </ul>

@@ -34,6 +34,11 @@ export default function ExamInstructionsPage() {
   const handleStartExam = async () => {
     if (!exam || !accepted) return;
 
+    // Trigger fullscreen synchronously inside the click user-gesture
+    if (typeof document !== 'undefined' && document.fullscreenEnabled && !document.fullscreenElement) {
+      document.documentElement.requestFullscreen().catch(() => undefined);
+    }
+
     const regToken = window.sessionStorage.getItem(`exam_reg_${exam._id}`);
     setStarting(true);
     try {
@@ -52,6 +57,9 @@ export default function ExamInstructionsPage() {
       window.sessionStorage.setItem(`attempt_token_${res.data.attemptId}`, res.data.attemptToken);
       router.push(`/attempt/${res.data.attemptId}`);
     } catch (err) {
+      if (typeof document !== 'undefined' && document.fullscreenElement) {
+        document.exitFullscreen().catch(() => undefined);
+      }
       const msg = err instanceof ApiError ? err.message : 'Unable to start examination.';
       showToast(msg, 'error');
       if (err instanceof ApiError && err.code === 'REGISTRATION_REQUIRED') {
@@ -130,6 +138,10 @@ export default function ExamInstructionsPage() {
                   <li>
                     Answers autosave automatically. If your browser refreshes or connection drops
                     briefly, reopen the exam URL to recover your saved progress.
+                  </li>
+                  <li>
+                    The examination runs in full-screen mode until you submit. Do not exit
+                    full-screen or switch tabs during the test.
                   </li>
                   <li>
                     The countdown timer is controlled strictly by the server. Refreshing the page

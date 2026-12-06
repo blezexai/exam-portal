@@ -50,6 +50,11 @@
   resize: vertical;
 }
 
+input[type='color'].control {
+  padding: 4px;
+  cursor: pointer;
+}
+
 .hasError {
   border-color: $danger;
   &:focus {

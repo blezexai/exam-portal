@@ -11,6 +11,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "seed": "tsx src/scripts/seed.ts",
+    "setup-bda": "tsx src/scripts/setupBdaExam.ts",
     "create-admin": "tsx src/scripts/createAdmin.ts"
   },
   "dependencies": {
