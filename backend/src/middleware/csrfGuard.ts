@@ -17,8 +17,12 @@ export function csrfOriginGuard(req: Request, _res: Response, next: NextFunction
   }
 
   const origin = req.headers.origin;
+  const host = req.get('x-forwarded-host') || req.get('host');
+  const isSameHost =
+    Boolean(origin && host) && (origin === `https://${host}` || origin === `http://${host}`);
+
   const allowedOrigins = env.frontendOrigin.split(',').map((o) => o.trim());
-  if (origin && !allowedOrigins.includes(origin)) {
+  if (origin && !isSameHost && !allowedOrigins.includes(origin)) {
     return next(new AppError('Cross-origin state-changing request blocked.', 403, 'CSRF_BLOCKED'));
   }
 

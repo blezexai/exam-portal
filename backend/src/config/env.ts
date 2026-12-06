@@ -2,6 +2,7 @@ import dotenv from 'dotenv';
 import path from 'path';
 
 dotenv.config({ path: path.resolve(process.cwd(), '.env') });
+dotenv.config({ path: path.resolve(__dirname, '../../.env') });
 
 const nodeEnv = process.env.NODE_ENV || 'development';
 const isProd = nodeEnv === 'production';
@@ -21,7 +22,7 @@ export const env = {
   nodeEnv,
   isProd,
   isTest: nodeEnv === 'test',
-  port: Number(process.env.PORT || 5000),
+  port: Number(process.env.BACKEND_PORT || process.env.PORT || 5000),
   mongodbUri: process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/exam_platform',
   useInMemoryDb: process.env.USE_IN_MEMORY_DB === 'true',
   jwtSecret: requireSecret('JWT_SECRET', 'dev-only-jwt-secret-key-change-in-prod-12345'),
